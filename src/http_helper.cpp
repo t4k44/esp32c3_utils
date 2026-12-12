@@ -2,6 +2,7 @@
 
 #include "log_helper.h"
 #include <HTTPClient.h>
+#include <WiFi.h>
 
 uint32_t fetchImage(const char* url, uint8_t* dst_buf, uint32_t max_bytes) {
   if (dst_buf == nullptr) {
@@ -29,7 +30,7 @@ uint32_t fetchImage(const char* url, uint8_t* dst_buf, uint32_t max_bytes) {
                              " bytes, got " + String(contentLen));
   }
 
-  WiFiClient* stream = http.getStreamPtr();
+  auto* stream = http.getStreamPtr();  // コアの版で戻り値型が違うため auto
   if (stream == nullptr) {
     http.end();
     return 0;
