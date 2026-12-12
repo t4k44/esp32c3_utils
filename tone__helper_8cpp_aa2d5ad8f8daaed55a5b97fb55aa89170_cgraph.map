@@ -1,0 +1,5 @@
+<map id="beepError" name="beepError">
+<area shape="rect" id="Node000001" title="エラーを示すビープ音を鳴らします。" alt="" coords="5,5,90,33"/>
+<area shape="rect" id="Node000002" href="$tone__helper_8cpp.html#a4643d4c8816b378693ac8e4da3453eed" title="指定された周波数と期間でトーンを生成します。" alt="" coords="138,5,212,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,17,125,19,120,20,90,22"/>
+</map>

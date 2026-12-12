@@ -1,0 +1,11 @@
+<map id="setupOTA" name="setupOTA">
+<area shape="rect" id="Node000001" title="OTA (Over&#45;The&#45;Air) アップデート機能をセットアップします。" alt="" coords="5,57,89,85"/>
+<area shape="rect" id="Node000002" href="$log__helper_8cpp.html#a68878a46f4d4182c42caaa8814a90f20" title="指定されたログレベルでメッセージを記録・出力します。" alt="" coords="137,57,236,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,69,123,70,119,72,90,74"/>
+<area shape="rect" id="Node000003" href="$log__helper_8cpp.html#ac376aa5745870a379ad0580d50f82167" title="ログレベルに応じた整数値を取得します。" alt="" coords="294,5,412,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,54,295,37,289,39,234,59"/>
+<area shape="rect" id="Node000004" href="$log__helper_8cpp.html#a12d075f9ee7b24eb3b684b6c78052a1c" title="ログレベルに応じた文字列を取得します。" alt="" coords="284,57,422,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="236,69,271,71,266,72,237,74"/>
+<area shape="rect" id="Node000005" href="$mqtt__helper_8cpp.html#a752ed96ba5bcc34c4a303f728459768d" title="指定されたトピックとペイロードでMQTTメッセージをパブリッシュします。" alt="" coords="300,109,406,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="234,83,295,104,289,104,233,88"/>
+</map>

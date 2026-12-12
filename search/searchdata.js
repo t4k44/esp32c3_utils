@@ -1,13 +1,13 @@
 var indexSectionsWithContent =
 {
-  0: "bcefghlmoprstuwセド提",
+  0: "bcefghlmoprstwド依提設",
   1: "bhlmortw",
   2: "bcfghlmpst",
-  3: "elms",
+  3: "m",
   4: "l",
   5: "l",
   6: "b",
-  7: "lu"
+  7: "behlmotwド依提設"
 };
 
 var indexSectionNames =
@@ -24,13 +24,13 @@ var indexSectionNames =
 
 var indexSectionLabels =
 {
-  0: "全て",
-  1: "ファイル",
-  2: "関数",
-  3: "変数",
-  4: "列挙型",
-  5: "列挙値",
-  6: "マクロ定義",
-  7: "ページ"
+  0: "All",
+  1: "Files",
+  2: "Functions",
+  3: "Variables",
+  4: "Enumerations",
+  5: "Enumerator",
+  6: "Macros",
+  7: "Pages"
 };
 

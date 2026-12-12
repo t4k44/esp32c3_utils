@@ -1,7 +1,7 @@
 <map id="src/log_helper.h" name="src/log_helper.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="40,5,164,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,89,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,33,67,69,62,66,91,29"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="113,79,200,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,29,142,66,137,69,109,33"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="39,5,162,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,89,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,32,67,70,63,67,89,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="112,81,198,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,31,139,68,134,68,109,36"/>
 </map>

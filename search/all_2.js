@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['espclient_0',['espClient',['../mqtt__helper_8h.html#abd77e757e4b3bb6f1e4b42b21ea9e040',1,'mqtt_helper.h']]]
+  ['esp32c3_5futils_0',['esp32c3_utils',['../index.html',1,'']]]
 ];

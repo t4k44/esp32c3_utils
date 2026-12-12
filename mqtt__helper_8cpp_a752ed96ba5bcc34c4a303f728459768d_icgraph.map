@@ -1,0 +1,19 @@
+<map id="publishMQTT" name="publishMQTT">
+<area shape="rect" id="Node000001" title="指定されたトピックとペイロードでMQTTメッセージをパブリッシュします。" alt="" coords="572,135,679,162"/>
+<area shape="rect" id="Node000002" href="$log__helper_8cpp.html#a68878a46f4d4182c42caaa8814a90f20" title="指定されたログレベルでメッセージを記録・出力します。" alt="" coords="405,83,504,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="561,130,502,114,503,108,566,130"/>
+<area shape="rect" id="Node000008" href="$boot__helper_8cpp.html#aabf27c47c5001e93b889fb07cae36ec1" title="デバイスの起動ステータスおよびシステム診断情報をMQTTで送信します。" alt="" coords="385,135,524,162"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="554,149,525,151,525,146,560,148"/>
+<area shape="rect" id="Node000009" href="$mqtt__helper_8cpp.html#a3f1b2d873f13395853489cd5f50258f4" title="デバイスのステータス情報をMQTTでパブリッシュします。" alt="" coords="386,187,524,214"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="566,167,503,189,502,183,561,168"/>
+<area shape="rect" id="Node000003" href="$mqtt__helper_8cpp.html#a809f04a8ce2340560609f6fb2cb82d9e" title="MQTTブローカーへの接続を試行します。" alt="" coords="192,5,302,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="407,76,336,48,300,36,300,31,338,43,412,76"/>
+<area shape="rect" id="Node000005" href="$http__helper_8cpp.html#a8657603511e20bbad7e49bf117b81868" title="HTTP経由で指定されたURLからデータを取得し、バッファに格納します。" alt="" coords="199,57,294,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="387,89,295,80,295,74,392,88"/>
+<area shape="rect" id="Node000006" href="$wifi__helper_8cpp.html#a822c18a2f9eca58f7ad244c1b03e6fb8" title="Wi&#45;Fiの接続状態を監視し、切断時に自動再接続を試行します。" alt="" coords="157,109,337,137"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="387,105,338,114,337,109,393,104"/>
+<area shape="rect" id="Node000007" href="$ota__helper_8cpp.html#a4f09d92897fdf84125059cf3bb5a55d5" title="OTA (Over&#45;The&#45;Air) アップデート機能をセットアップします。" alt="" coords="205,161,288,189"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="402,116,386,126,338,151,290,167,288,162,336,146,384,121,397,118"/>
+<area shape="rect" id="Node000004" href="$mqtt__helper_8cpp.html#a926aeaa7d52ebd60e289af8d6ef98600" title="MQTTクライアントのループ処理を実行します。" alt="" coords="5,5,109,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="174,21,110,22,108,17,178,17"/>
+</map>

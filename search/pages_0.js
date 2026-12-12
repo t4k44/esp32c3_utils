@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lib_20utils_0',['lib/utils',['../index.html',1,'']]]
+  ['boot_5fhelper_0',['boot_helper',['../index.html#autotoc_md7',1,'']]]
 ];

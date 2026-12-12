@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['utils_0',['lib/utils',['../index.html',1,'']]]
+  ['esp32c3_5futils_0',['esp32c3_utils',['../index.html',1,'']]]
 ];
