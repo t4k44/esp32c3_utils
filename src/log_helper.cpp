@@ -38,14 +38,13 @@ void logMessage(LogLevel level, const String &message) {
   if (level > CURRENT_LOG_LEVEL)
     return;
 
+#if defined(LOG_TO_MQTT)
   JsonDocument doc;
   doc["level"]   = getLogLevelInt(level);
   doc["message"] = message;
 
   String payload;
   serializeJson(doc, payload);
-
-#if defined(LOG_TO_MQTT)
   publishMQTT(MQTT_PUB_LOG, payload);
 #endif
 

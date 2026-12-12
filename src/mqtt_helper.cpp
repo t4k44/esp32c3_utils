@@ -7,7 +7,7 @@
 #include "mqtt_helper.h"
 #include "log_helper.h"
 
-WiFiClientSecure* secret_client = nullptr;
+static WiFiClientSecure* tlsClient = nullptr;
 PubSubClient* mqttClient = nullptr;
 static unsigned long lastMqttRetryAttempt = 0;
 
@@ -18,8 +18,10 @@ void connectMQTT() {
   }
 
   if (mqttClient == nullptr) {
-    secret_client = new WiFiClientSecure();
-    mqttClient = new PubSubClient(*secret_client);
+    tlsClient = new WiFiClientSecure();
+    mqttClient = new PubSubClient(*tlsClient);
+    mqttClient->setBufferSize(4096);
+    mqttClient->setKeepAlive(60);  // 既定15秒より長くして起床回数を減らす
   }
   if (!mqttClient->connected()) {
     unsigned long now = millis();
@@ -29,14 +31,13 @@ void connectMQTT() {
     }
     lastMqttRetryAttempt = now;
 
-    secret_client->setInsecure(); // 証明書検証を無効化し、メモリ消費を低減
+    tlsClient->setInsecure(); // 証明書検証を無効化し、メモリ消費を低減
     mqttClient->setServer(MQTT_BROKER, MQTT_PORT);
 
     Serial.println("[INFO] MQTT再接続を試行中...");
     String clientId = "ESP32C3Client-" + String(random(0xffff), HEX);
 
     if (mqttClient->connect(clientId.c_str(), MQTT_CLIENT_ID, MQTT_CLIENT_PW)) {
-      mqttClient->setBufferSize(4096);
       logMessage(LOG_INFO, "MQTT接続成功");
       mqttClient->subscribe(MQTT_SUB_COMMAND);
       logMessage(LOG_DEBUG, "サブスク登録: " + String(MQTT_SUB_COMMAND));
@@ -46,18 +47,11 @@ void connectMQTT() {
   }
 }
 
-void publishMQTT(const String &topic, const String &payload) {
-  static bool inLogging = false; // logMessage() を呼ぶ前にループ保護。
-  if (inLogging)
-    return;
-  inLogging = true;
-
-  if (mqttClient != nullptr) {
-    mqttClient->publish(topic.c_str(), payload.c_str());
-    logMessage(LOG_DEBUG, "MQTT送信: " + topic + " → " + payload);
+bool publishMQTT(const String &topic, const String &payload) {
+  if (mqttClient == nullptr || !mqttClient->connected()) {
+    return false;
   }
-
-  inLogging = false;
+  return mqttClient->publish(topic.c_str(), payload.c_str());
 }
 
 void handleMQTT() {
@@ -77,12 +71,12 @@ void handleMQTT() {
  */
 void sendDeviceStatus() {
   JsonDocument doc;
-  doc["level"]  = LOG_INFO;
+  doc["level"]  = getLogLevelInt(LOG_INFO);
   doc["rssi"]   = WiFi.RSSI();
   doc["uptime"] = millis() / 1000;  // 秒単位
   doc["heap"]   = ESP.getFreeHeap();
 
   String payload;
   serializeJson(doc, payload);
-  publishMQTT(MQTT_PUB_LOG, payload);   // 例：smart_speaker/esp32c3_node01/log
+  publishMQTT(MQTT_PUB_LOG, payload);
 }

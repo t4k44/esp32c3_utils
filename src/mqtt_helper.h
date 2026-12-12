@@ -5,15 +5,15 @@
 #include <WiFi.h>
 #include <settings.h>
 
-// Global client instances (defined in mqtt_helper.cpp)
-extern WiFiClient espClient;
+// MQTTクライアント（mqtt_helper.cpp で生成される。connectMQTT() 前は nullptr）
 extern PubSubClient* mqttClient;
 
 /**
  * @brief MQTTブローカーへの接続を試行します。
  *
- * 接続が確立されていない場合にのみ再接続を試み、
- * 成功時にはMQTTサブスクリプションを設定します。
+ * TLS（証明書検証なし）＋ユーザー名／パスワード認証で接続します。
+ * 接続が確立されていない場合にのみ、5秒間隔で再接続を試み、
+ * 成功時には MQTT_SUB_COMMAND をサブスクライブします。
  */
 void connectMQTT();
 
@@ -21,24 +21,17 @@ void connectMQTT();
  * @brief 指定されたトピックとペイロードでMQTTメッセージをパブリッシュします。
  * @param topic パブリッシュするMQTTトピック。
  * @param payload パブリッシュするメッセージペイロード。
+ * @return 送信できたら true。未接続などで送信できなければ false。
  */
-void publishMQTT(const String &topic, const String &payload);
+bool publishMQTT(const String &topic, const String &payload);
 
 /**
  * @brief MQTTクライアントのループ処理を実行します。
  *
- * 受信メッセージの処理や接続維持のために定期的に呼び出す必要があります。
+ * 再接続と受信メッセージの処理を行います。loop() から定期的に呼び出してください。
+ * 受信コールバックは mqttClient->setCallback() で登録します。
  */
 void handleMQTT();
-
-/**
- * @brief 受信したMQTTメッセージを処理します。
- *
- * 現在は "smart_speaker/speak" トピックのメッセージを処理します。
- * @param topic 受信したメッセージのトピック。
- * @param payload 受信したメッセージのペイロード。
- */
-void handleReceivedMessage(const char *topic, const char *payload);
 
 /**
  * @brief デバイスのステータス情報をMQTTでパブリッシュします。

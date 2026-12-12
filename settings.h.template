@@ -1,35 +1,45 @@
 #pragma once
 
-## include/settings.h として配置
+// include/settings.h にコピーして実値を記入する。
+// settings.h は認証情報を含むため、利用側プロジェクトで Git 管理外にすること。
 
 // WiFi設定
-#define WIFI_SSID      "MY_SSID"
-#define WIFI_PASS      "SSID_PASS"
+#define WIFI_SSID      "YOUR_SSID"
+#define WIFI_PASS      "YOUR_PASSWORD"
 
 // OTA設定
-#define OTA_HOSTNAME   "node00"  // ホスト名（mDNS用）
+#define OTA_HOSTNAME   "esp32c3-node"  // ホスト名（mDNS用）
+// #define OTA_PASSWORD "your-ota-password"  // 定義するとOTAにパスワード認証が付く
 
-// MQTT設定
-#define MQTT_BROKER    "IP_ADDRESS"
-#define MQTT_PORT      1883
-#define MQTT_CLIENT_ID OTA_HOSTNAME
+// MQTT設定（TLS + ユーザー名/パスワード認証、証明書検証なし）
+#define MQTT_BROKER    "mqtt.example.com"
+#define MQTT_PORT      8883
+#define MQTT_CLIENT_ID "your-mqtt-user"
+#define MQTT_CLIENT_PW "your-mqtt-password"
 
 // デバイス識別
-#define DEVICE_ID      OTA_HOSTNAME
-#define DEVICE_TYPE    "TYPE_NAME"  // 例：温度センサ、リレー制御など
+#define DEVICE_TYPE    "board"            // 例：desktop, mobile, board
+#define DEVICE_ID      "esp32c3-node"
 
-// 埋め込み用バージョン識別子
+// MQTTトピック
+#define MQTT_PUB_STATUS  DEVICE_TYPE "/" DEVICE_ID "/status"
+#define MQTT_PUB_LOG     DEVICE_TYPE "/" DEVICE_ID "/log"
+#define MQTT_PUB_ACTION  DEVICE_TYPE "/" DEVICE_ID "/action"
+#define MQTT_SUB_COMMAND DEVICE_TYPE "/" DEVICE_ID "/command"
+
+// ブザーの接続ピン（省略時は GPIO4）
+// #define BUZZER_PIN 4
+
+// ログ設定
+// LOG_DEBUG にすると画面更新やボタン操作のたびに MQTT へログが流れるため、
+// 通常運用は LOG_INFO 以下にすること。
+#define CURRENT_LOG_LEVEL LOG_INFO
+#define LOG_TO_MQTT
+#define LOG_TO_SERIAL
+
+// 埋め込み用バージョン識別子（GIT_TAG 環境変数などで上書き）
 #ifndef GIT_TAG
 #define GIT_TAG "0.0.0"
 #endif
 
 #define DEVICE_VERSION GIT_TAG
-
-// MQTTトピック
-#define MQTT_PUB_STATUS  DEVICE_TYPE "/" DEVICE_ID "/status"
-#define MQTT_PUB_LOG     DEVICE_TYPE "/" DEVICE_ID "/log"
-#define MQTT_SUB_COMMAND DEVICE_TYPE "/" DEVICE_ID "/command"
-
-#define CURRENT_LOG_LEVEL LOG_DEBUG
-#define LOG_TO_MQTT
-#define LOG_TO_SERIAL

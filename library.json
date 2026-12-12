@@ -1,7 +1,7 @@
 {
   "name": "utils",
-  "version": "0.1.0",
-  "description": "MQTT and OTA handler for ESP32-C3",
+  "version": "0.2.0",
+  "description": "WiFi, MQTT (TLS), OTA, logging and tone helpers for ESP32-C3",
   "keywords": "MQTT, Wi-Fi, OTA, Log, ESP32",
   "authors": [
     {
@@ -13,5 +13,17 @@
   "platforms": "espressif32",
   "build": {
     "srcDir": "src"
-  }
+  },
+  "dependencies": [
+    {
+      "owner": "bblanchon",
+      "name": "ArduinoJson",
+      "version": "^7.0.0"
+    },
+    {
+      "owner": "knolleary",
+      "name": "PubSubClient",
+      "version": "^2.8"
+    }
+  ]
 }

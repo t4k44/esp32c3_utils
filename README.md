@@ -1,81 +1,100 @@
-# lib/utils
+# esp32c3_utils
 
-このライブラリは、ESP32C3プロジェクトで共通して使用されるユーティリティ機能を提供します。WiFi接続管理、MQTT通信、OTAアップデート、ロギング、ブートステータス通知、トーン生成などのヘルパー関数が含まれています。
+ESP32-C3 プロジェクトで共通して使うユーティリティライブラリです。
+WiFi 接続管理、MQTT 通信（TLS）、OTA、ロギング、起動ステータス通知、
+ブザー、HTTP 取得のヘルパーを提供します。
 
-## セットアップ
+PlatformIO プロジェクトの `lib/utils` にサブモジュールとして置く想定です。
 
-1.  **サブモジュールの追加**:
-    プロジェクトのルートディレクトリから、以下のコマンドでこのリポジトリをサブモジュールとして追加します。
+```bash
+git submodule add git@github.com:t4k44/esp32c3_utils.git lib/utils
+```
 
-    ```bash
-    git submodule add git@github.com:t4k44/esp32c3_utils.git lib/utils
-    ```
+## 依存ライブラリ
 
-2.  **設定ファイルの配置**:
-    `settings.h.template`を`include/settings.h`としてコピーし、プロジェクトの要件に合わせて設定をカスタマイズしてください。
+- ArduinoJson 7 系
+- PubSubClient 2.8
 
-    ```bash
-    cp lib/utils/settings.h.template include/settings.h
-    ```
+`library.json` に依存を宣言しているので、通常は自動で解決されます。
+利用側で明示する場合は `platformio.ini` の `lib_deps` に書いてください。
 
-    `include/settings.h`の例:
+## 設定
 
-    ```cpp
-    #pragma once
+`settings.h.template` を利用側プロジェクトの `include/settings.h` に
+コピーして、WiFi と MQTT の認証情報などを記入してください。
 
-    // WiFi設定
-    #define WIFI_SSID      "MY_SSID"
-    #define WIFI_PASS      "SSID_PASS"
+```bash
+cp lib/utils/settings.h.template include/settings.h
+```
 
-    // OTA設定
-    #define OTA_HOSTNAME   "node00"  // ホスト名（mDNS用）
+`settings.h` は認証情報を含むため、利用側で Git 管理外にしてください
+（`.gitignore` に `include/settings.h` を追加）。
 
-    // MQTT設定
-    #define MQTT_BROKER    "IP_ADDRESS"
-    #define MQTT_PORT      1883
-    #define MQTT_CLIENT_ID OTA_HOSTNAME
+主な設定項目：
 
-    // デバイス識別
-    #define DEVICE_ID      OTA_HOSTNAME
-    #define DEVICE_TYPE    "TYPE_NAME"  // 例：温度センサ、リレー制御など
+| マクロ | 内容 |
+|---|---|
+| `WIFI_SSID` / `WIFI_PASS` | WiFi の SSID とパスワード |
+| `OTA_HOSTNAME` | OTA 用ホスト名（mDNS） |
+| `OTA_PASSWORD` | 任意。定義すると OTA にパスワード認証が付く |
+| `MQTT_BROKER` / `MQTT_PORT` | MQTT ブローカー（TLS、通常 8883） |
+| `MQTT_CLIENT_ID` / `MQTT_CLIENT_PW` | MQTT のユーザー名とパスワード |
+| `DEVICE_TYPE` / `DEVICE_ID` | MQTT トピックの接頭辞 |
+| `BUZZER_PIN` | 任意。ブザーの GPIO（省略時 4） |
+| `CURRENT_LOG_LEVEL` | ログレベル（`LOG_ERROR`〜`LOG_DEBUG`） |
+| `LOG_TO_MQTT` / `LOG_TO_SERIAL` | ログの出力先 |
 
-    // 埋め込み用バージョン識別子
-    #ifndef GIT_TAG
-    #define GIT_TAG "0.0.0"
-    #endif
-    #define DEVICE_VERSION GIT_TAG
+MQTT トピックは `DEVICE_TYPE/DEVICE_ID/{status,log,action,command}` です。
 
-    // MQTTトピック
-    #define MQTT_PUB_STATUS  DEVICE_TYPE "/" DEVICE_ID "/status"
-    #define MQTT_PUB_LOG     DEVICE_TYPE "/" DEVICE_ID "/log"
-    #define MQTT_SUB_COMMAND DEVICE_TYPE "/" DEVICE_ID "/command"
+注意：
 
-    #define CURRENT_LOG_LEVEL LOG_DEBUG
-    #define LOG_TO_MQTT
-    #define LOG_TO_SERIAL
-    ```
+- MQTT は TLS 接続ですが、証明書検証は無効化しています
+  （`WiFiClientSecure::setInsecure()`）。自宅 LAN／個人ブローカー前提です。
+- `CURRENT_LOG_LEVEL` を `LOG_DEBUG` にすると、画面更新やボタン操作の
+  たびに MQTT へログが流れます。通常運用は `LOG_INFO` 以下にしてください。
 
 ## 提供される機能
 
-### boot_helper.h / boot_helper.cpp
-デバイスの起動ステータス（リセット理由、ファームウェアバージョン、コアID、ヒープ情報、フラッシュサイズなど）をJSON形式で構築し、MQTT_PUB_STATUSトピックにパブリッシュします。
+### wifi_helper
 
-### log_helper.h / log_helper.cpp
-ログレベル（ERROR, WARN, INFO, DEBUG）に基づいてメッセージをフィルタリングし、設定に応じてMQTTまたはシリアルポートに出力します。
+`maintainWiFiConnection()`：切断時に再接続を試行します（最大10秒ブロック）。
 
-### mqtt_helper.h / mqtt_helper.cpp
-MQTTブローカーへの接続管理、指定されたトピックとペイロードでのメッセージパブリッシュ、受信メッセージの処理、およびデバイスのステータス情報（RSSI、稼働時間、ヒープメモリなど）の定期的なMQTT送信機能を提供します。
+### mqtt_helper
 
-### ota_helper.h
-OTA (Over-The-Air) アップデート機能のセットアップと処理を行います。ホスト名の設定、OTAの開始/終了/進捗/エラー時のコールバック関数を登録し、OTAサービスを開始・処理します。
+- `connectMQTT()`：TLS＋認証で接続し、`MQTT_SUB_COMMAND` を購読します。
+  再接続は5秒間隔に制限されます。
+- `handleMQTT()`：再接続と受信処理。`loop()` から定期的に呼びます。
+  受信コールバックは `mqttClient->setCallback()` で登録してください
+  （`mqttClient` は `connectMQTT()` 実行後に生成されます）。
+- `publishMQTT(topic, payload)`：送信できたら `true` を返します。
+- `sendDeviceStatus()`：RSSI、稼働時間、空きヒープを `log` トピックへ送ります。
 
-### tone_helper.h
-指定された周波数と期間でトーンを生成する機能を提供します。成功を示す短いビープ音 (`beepOK()`) やエラーを示すビープ音 (`beepError()`) のユーティリティ関数も含まれています。
+### log_helper
 
-### wifi_helper.h
-WiFi接続を維持する機能を提供します。WiFiが未接続の場合、再接続を試行し、接続成功時にはIPアドレス、SSID、MACアドレスをログに出力します。接続に失敗した場合でもループを維持します。
+`logMessage(level, message)`：レベルでフィルタし、設定に応じて
+MQTT（`log` トピックへ JSON）とシリアルへ出力します。
+JSON の `level` は ERROR=1、WARN=2、INFO=3、DEBUG=4 です。
+
+### boot_helper
+
+`publishBootStatus()`：リセット理由、バージョン、ヒープ情報などを
+`status` トピックへ送ります。MQTT 接続後に呼んでください。
+
+### ota_helper
+
+`setupOTA()` / `handleOTA()`：ArduinoOTA の初期化と処理です。
+
+### tone_helper
+
+`toneESP(freq, ms)`、`beepOK()`、`beepError()`：LEDC でブザーを鳴らします。
+
+### http_helper
+
+`fetchImage(url, buf, max_bytes)`：HTTP GET でデータをバッファへ取得します。
 
 ## ドキュメント生成
+
+Doxygen で API ドキュメントを生成できます（GitHub Pages へ自動デプロイ）。
 
 ```bash
 doxygen Doxyfile

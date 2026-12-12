@@ -3,7 +3,6 @@
 #include <settings.h>
 
 void publishBootStatus() {
-  // String reason = ESP.getResetReason();
   esp_reset_reason_t reasonCode = esp_reset_reason();
 
   String reasonStr;
@@ -37,7 +36,7 @@ void publishBootStatus() {
   doc["heapMax"]    = ESP.getMaxAllocHeap();
   doc["heapFree"]   = ESP.getFreeHeap();
   doc["flashSize"]  = ESP.getFlashChipSize();
-  doc["level"]      = LOG_INFO;
+  doc["level"]      = getLogLevelInt(LOG_INFO);
 
   String payload;
   serializeJson(doc, payload);
